@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a client, counselor, or admin in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "counselor", "admin"] },
+        "bio": { "type": "string" },
+        "specialization": { "type": "array", "items": { "type": "string" } },
+        "availability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "day": { "type": "string" },
+              "slots": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "contactInfo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Represents a counseling session booking.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "counselorId": { "type": "string" },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["online", "physical"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed"] },
+        "notes": { "type": "string" },
+        "sessionNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "counselorId", "dateTime", "type", "status"]
+    },
+    "Tip": {
+      "title": "Mental Health Tip",
+      "description": "Educational content for stress management, anxiety, etc.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "category"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and counselor data."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Booking records."
+    },
+    "/tips/{tipId}": {
+      "schema": "Tip",
+      "description": "Public mental health resources."
+    }
+  }
+}
